@@ -22,8 +22,7 @@ BlogR is a simple and lightweight blogging platform built using RESTful API prin
 - **Templating Engine:** EJS  
 - **Architecture:** RESTful APIs  
 
----
-#### Deployed Link : 
+
 ---
 
 ## 🔗 RESTful Routes
