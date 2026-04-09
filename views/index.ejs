@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogR - Pen down your memories</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <h1> BlogR - Share your experiences with the World</h1>
+    <br>
+    <div class="basic">
+        <a href="http://localhost:3000/blogs/new" ><button class="btn btn-outline-warning">Create a blog</button></a>
+    </div>
+    <br>
+    <div class="box">
+        <% for (let blog of blogs){ %>
+            <div class="card blg" style="width: 18rem;">
+                <h5 class="card-header">User    : <%= blog.username %></h5>
+                <p class="card-text">Content : </p>
+                <p><%=  blog.content %></p> 
+                <div class="card-footer d-flex gap-2 align-items-center">
+                    <a href="http://localhost:3000/blogs/<%= blog.id %>" class="btn btn-primary btn-sm">View in Detail</a>
+                    <a href="http://localhost:3000/blogs/<%= blog.id %>/edit" class="btn btn-primary btn-sm">Edit</a>
+                    <form method="post" action="/blogs/<%= blog.id %>?_method=DELETE">
+                        <button class="btn btn-primary btn-sm">Delete</button>
+                    </form>
+                </div>
+            </div>
+            <br>
+        <% } %>
+    </div>
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
